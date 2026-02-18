@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StickerManía | Tienda de Stickers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero" id="inicio">
+      <nav class="top-nav">
+        <h1>StickerManía</h1>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#pedido">Tu pedido</a></li>
+        </ul>
+      </nav>
+      <div class="hero-content">
+        <p class="badge">Diseños personalizados y listos para pegar</p>
+        <h2>Stickers para emprendedores, planners y regalos con estilo</h2>
+        <p>
+          Elegí tus stickers favoritos, armá tu carrito y enviá el pedido por WhatsApp en
+          menos de un minuto.
+        </p>
+        <a class="cta-button" href="#catalogo">Ver catálogo digital</a>
+      </div>
+    </header>
+
+    <main>
+      <section id="catalogo" class="section">
+        <div class="section-header">
+          <h3>Catálogo digital</h3>
+          <p>Seleccioná tus productos y agregalos al carrito.</p>
+        </div>
+        <div id="product-grid" class="product-grid"></div>
+      </section>
+
+      <section id="pedido" class="section order-section">
+        <div class="section-header">
+          <h3>Tu carrito</h3>
+          <p>Editá cantidades, quitá productos y completá tus datos.</p>
+        </div>
+
+        <div id="cart-items" class="cart-items"></div>
+
+        <div class="cart-summary">
+          <p>Total:</p>
+          <strong id="cart-total">$0</strong>
+        </div>
+
+        <form id="order-form" class="order-form">
+          <label for="client-name">Nombre</label>
+          <input id="client-name" name="client-name" type="text" required />
+
+          <label for="client-whatsapp">WhatsApp</label>
+          <input
+            id="client-whatsapp"
+            name="client-whatsapp"
+            type="tel"
+            placeholder="Ej: 5491122334455"
+            required
+          />
+
+          <button type="submit">Enviar pedido al WhatsApp del emprendimiento</button>
+        </form>
+      </section>
+    </main>
+
+    <template id="product-card-template">
+      <article class="product-card">
+        <img alt="" class="product-image" />
+        <div>
+          <h4 class="product-name"></h4>
+          <p class="product-description"></p>
+          <div class="product-footer">
+            <span class="product-price"></span>
+            <button class="add-button">Agregar al carrito</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <template id="cart-item-template">
+      <article class="cart-item">
+        <img alt="" class="cart-item-image" />
+        <div class="cart-item-info">
+          <h4 class="cart-item-name"></h4>
+          <p class="cart-item-price"></p>
+          <div class="cart-item-actions">
+            <label>
+              Cantidad
+              <input class="quantity-input" type="number" min="1" />
+            </label>
+            <button class="remove-button" type="button">Eliminar</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
